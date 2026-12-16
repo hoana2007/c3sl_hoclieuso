@@ -1,0 +1,185 @@
+Tên dự án: c3sl_Học liệu số
+Chức năng chủ yếu:
+1. Phân loại môn học - có thể lọc theo phân loại.
+2. Cho phép người dùng mở kho lưu trữ theo url đính kèm trong const monhoc
+3. Đếm được số lượt người click vào các kho đó
+4. Đọc thêm phần yêu cầu trong SKILL_miniwweb.md
+Danh sách môn học được lưu ở đây:
+ const monhoc[
+ {
+                stt: 1,
+                name: "Âm nhạc",
+                label: "Học liệu số_Âm nhạc",
+                category: "nttc",
+                categoryName: "Nghệ thuật - Thể chất - HĐTN",
+                color: "#ec4899",
+                bgSoft: "rgba(236, 72, 153, 0.12)",
+                url: "https://thptluongsonpt-my.sharepoint.com/:f:/r/personal/admin_thptluongsonpt_onmicrosoft_com/_layouts/15/onedrive.aspx?id=%2Fpersonal%2Fadmin%5Fthptluongsonpt%5Fonmicrosoft%5Fcom%2FDocuments%2FC3SL%5FH%E1%BB%8Dc%20li%E1%BB%87u%20s%E1%BB%91%5F2026%2D2027%2F%C3%82m%20nh%E1%BA%A1c%2FH%E1%BB%8Dc%20li%E1%BB%87u%20s%E1%BB%91%5F%C3%82m%20nh%E1%BA%A1c&share=cgqmIFSRlpLuRLfn%5FvSLKTXeEgUDd5XnPMVvm7JezPcZAvATjA",
+                icon: `<path stroke-linecap="round" stroke-linejoin="round" d="M9 19V6l12-3v13M9 19c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zm12-3c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zM9 10l12-3"/>`
+            },
+            {
+                stt: 2,
+                name: "Công nghệ-CN",
+                label: "Học liệu số_CNCN",
+                category: "khtn",
+                categoryName: "Khoa học Tự nhiên",
+                color: "#f59e0b",
+                bgSoft: "rgba(245, 158, 11, 0.12)",
+                url: "https://thptluongsonpt-my.sharepoint.com/:f:/r/personal/admin_thptluongsonpt_onmicrosoft_com/_layouts/15/onedrive.aspx?id=%2Fpersonal%2Fadmin%5Fthptluongsonpt%5Fonmicrosoft%5Fcom%2FDocuments%2FC3SL%5FH%E1%BB%8Dc%20li%E1%BB%87u%20s%E1%BB%91%5F2026%2D2027%2FC%C3%B4ng%20ngh%E1%BB%87%5FCN%2FH%E1%BB%8Dc%20li%E1%BB%87u%20s%E1%BB%91%5FCNCN&share=cgq0pu6%5FoY75TKSBqjfdxrYaEgUDj6WN%2D8shgu6WmLpQIk6%5F5g",
+                icon: `<path stroke-linecap="round" stroke-linejoin="round" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"/><path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/>`
+            },
+            {
+                stt: 3,
+                name: "Công nghệ-NN",
+                label: "Học liệu số_CNNN",
+                category: "khtn",
+                categoryName: "Khoa học Tự nhiên",
+                color: "#16a34a",
+                bgSoft: "rgba(22, 163, 74, 0.12)",
+                url: "https://thptluongsonpt-my.sharepoint.com/:f:/r/personal/admin_thptluongsonpt_onmicrosoft_com/_layouts/15/onedrive.aspx?id=%2Fpersonal%2Fadmin%5Fthptluongsonpt%5Fonmicrosoft%5Fcom%2FDocuments%2FC3SL%5FH%E1%BB%8Dc%20li%E1%BB%87u%20s%E1%BB%91%5F2026%2D2027%2FC%C3%B4ng%20ngh%E1%BB%87%5FNN%2FH%E1%BB%8Dc%20li%E1%BB%87u%20s%E1%BB%91%5FCNNN&share=cgp50MC%5FDgkfS5xnSC4akmNhEgUDCbntBzZIBCkTMJANxMymbw",
+                icon: `<path stroke-linecap="round" stroke-linejoin="round" d="M12 19V6m0 0c-2.5 0-5 1.5-5 4.5S9.5 15 12 15m0-9c2.5 0 5 1.5 5 4.5S14.5 15 12 15m-6 4h12"/>`
+            },
+            {
+                stt: 4,
+                name: "Địa lý",
+                label: "Học liệu số_Địa lý",
+                category: "khxh",
+                categoryName: "Khoa học Xã hội",
+                color: "#0ea5e9",
+                bgSoft: "rgba(14, 165, 233, 0.12)",
+                url: "https://thptluongsonpt-my.sharepoint.com/:f:/r/personal/admin_thptluongsonpt_onmicrosoft_com/_layouts/15/onedrive.aspx?id=%2Fpersonal%2Fadmin%5Fthptluongsonpt%5Fonmicrosoft%5Fcom%2FDocuments%2FC3SL%5FH%E1%BB%8Dc%20li%E1%BB%87u%20s%E1%BB%91%5F2026%2D2027%2F%C4%90%E1%BB%8Ba%20l%C3%BD%2FH%E1%BB%8Dc%20li%E1%BB%87u%20s%E1%BB%91%5F%C4%90%E1%BB%8Ba%20l%C3%BD&share=cgp%5Fi9itD5OdSbLUtHuPyHJqEgUDu4nTlvZQhFzUrksKLjYknA",
+                icon: `<circle cx="12" cy="12" r="9"/><path stroke-linecap="round" stroke-linejoin="round" d="M3.6 9h16.8M3.6 15h16.8M11.5 3a17 17 0 000 18M12.5 3a17 17 0 010 18"/>`
+            },
+            {
+                stt: 5,
+                name: "GDKT_PL",
+                label: "Học liệu số_GDKTPL",
+                category: "khxh",
+                categoryName: "Khoa học Xã hội",
+                color: "#6366f1",
+                bgSoft: "rgba(99, 102, 241, 0.12)",
+                url: "https://thptluongsonpt-my.sharepoint.com/:f:/r/personal/admin_thptluongsonpt_onmicrosoft_com/_layouts/15/onedrive.aspx?id=%2Fpersonal%2Fadmin%5Fthptluongsonpt%5Fonmicrosoft%5Fcom%2FDocuments%2FC3SL%5FH%E1%BB%8Dc%20li%E1%BB%87u%20s%E1%BB%91%5F2026%2D2027%2FGDKT%5FPL%2FH%E1%BB%8Dc%20li%E1%BB%87u%20s%E1%BB%91%5FGDKTPL&share=cgrj7ukqJwelRZcfu8h6p0E7EgUDLWTNus077%2DKx6H5dCa9kfQ",
+                icon: `<path stroke-linecap="round" stroke-linejoin="round" d="M3 6l3 1m0 0l-3 9a5.002 5.002 0 006.001 0M6 7l3 9M6 7l6-2m6 2l3-1m-3 1l-3 9a5.002 5.002 0 006.001 0M18 7l3 9m-3-9l-6-2m0-2v2m0 16V5m0 16H9m3 0h3"/>`
+            },
+            {
+                stt: 6,
+                name: "GDQP-AN",
+                label: "Học liệu số_GDQP_AN",
+                category: "nttc",
+                categoryName: "Nghệ thuật - Thể chất - HĐTN",
+                color: "#059669",
+                bgSoft: "rgba(5, 150, 105, 0.12)",
+                url: "https://thptluongsonpt-my.sharepoint.com/:f:/r/personal/admin_thptluongsonpt_onmicrosoft_com/_layouts/15/onedrive.aspx?id=%2Fpersonal%2Fadmin%5Fthptluongsonpt%5Fonmicrosoft%5Fcom%2FDocuments%2FC3SL%5FH%E1%BB%8Dc%20li%E1%BB%87u%20s%E1%BB%91%5F2026%2D2027%2FGDQP%5FAN%2FH%E1%BB%8Dc%20li%E1%BB%87u%20s%E1%BB%91%5FGDQP%5FAN&share=cgod%5FrIgibU4T7W8yHvVt3S0EgUDhgz7yRqj%2D%5F%5FNvhZpSKDeyw",
+                icon: `<path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/>`
+            },
+            {
+                stt: 7,
+                name: "GDTC",
+                label: "Học liệu số_GDTC",
+                category: "nttc",
+                categoryName: "Nghệ thuật - Thể chất - HĐTN",
+                color: "#ea580c",
+                bgSoft: "rgba(234, 88, 12, 0.12)",
+                url: "https://thptluongsonpt-my.sharepoint.com/:f:/r/personal/admin_thptluongsonpt_onmicrosoft_com/_layouts/15/onedrive.aspx?id=%2Fpersonal%2Fadmin%5Fthptluongsonpt%5Fonmicrosoft%5Fcom%2FDocuments%2FC3SL%5FH%E1%BB%8Dc%20li%E1%BB%87u%20s%E1%BB%91%5F2026%2D2027%2FGDTC%2FH%E1%BB%8Dc%20li%E1%BB%87u%20s%E1%BB%91%5FGDTC&share=cgqqNHdF2gW2R5Uj5MB%5FgRgZEgUDsjEDdelh2L6RqoaMlkNpzQ",
+                icon: `<path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z"/>`
+            },
+            {
+                stt: 8,
+                name: "Hóa học",
+                label: "Học liệu số_Hóa học",
+                category: "khtn",
+                categoryName: "Khoa học Tự nhiên",
+                color: "#8b5cf6",
+                bgSoft: "rgba(139, 92, 246, 0.12)",
+                url: "https://thptluongsonpt-my.sharepoint.com/:f:/r/personal/admin_thptluongsonpt_onmicrosoft_com/_layouts/15/onedrive.aspx?id=%2Fpersonal%2Fadmin%5Fthptluongsonpt%5Fonmicrosoft%5Fcom%2FDocuments%2FC3SL%5FH%E1%BB%8Dc%20li%E1%BB%87u%20s%E1%BB%91%5F2026%2D2027%2FH%C3%B3a%20h%E1%BB%8Dc%2FH%E1%BB%8Dc%20li%E1%BB%87u%20s%E1%BB%91%5FH%C3%B3a%20h%E1%BB%8Dc&share=cgq7%2DSRMsIhwQY%5FpvYQdxt1XEgUDYX2ZzUwniSTnHeVgK%5FD5tQ",
+                icon: `<path stroke-linecap="round" stroke-linejoin="round" d="M9 3h6m-4 0v5.5L5.5 18A2 2 0 007.2 21h9.6a2 2 0 001.7-3L13 8.5V3"/>`
+            },
+            {
+                stt: 9,
+                name: "Lịch sử",
+                label: "Học liệu số_Lịch sử",
+                category: "khxh",
+                categoryName: "Khoa học Xã hội",
+                color: "#b45309",
+                bgSoft: "rgba(180, 83, 9, 0.12)",
+                url: "https://thptluongsonpt-my.sharepoint.com/:f:/r/personal/admin_thptluongsonpt_onmicrosoft_com/_layouts/15/onedrive.aspx?id=%2Fpersonal%2Fadmin%5Fthptluongsonpt%5Fonmicrosoft%5Fcom%2FDocuments%2FC3SL%5FH%E1%BB%8Dc%20li%E1%BB%87u%20s%E1%BB%91%5F2026%2D2027%2FL%E1%BB%8Bch%20s%E1%BB%AD%2FH%E1%BB%8Dc%20li%E1%BB%87u%20s%E1%BB%91%5FL%E1%BB%8Bch%20s%E1%BB%AD&share=cgpGLrBOrfELS7qzhBP9GRR1EgUDu60QFspqLFFn8oyjNHYKbw",
+                icon: `<path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/>`
+            },
+            {
+                stt: 10,
+                name: "Ngoại ngữ_Tiếng Anh",
+                label: "Học liệu số_Tiếng Anh",
+                category: "nntin",
+                categoryName: "Ngoại ngữ & Tin học",
+                color: "#2563eb",
+                bgSoft: "rgba(37, 99, 235, 0.12)",
+                url: "https://thptluongsonpt-my.sharepoint.com/:f:/r/personal/admin_thptluongsonpt_onmicrosoft_com/_layouts/15/onedrive.aspx?id=%2Fpersonal%2Fadmin%5Fthptluongsonpt%5Fonmicrosoft%5Fcom%2FDocuments%2FC3SL%5FH%E1%BB%8Dc%20li%E1%BB%87u%20s%E1%BB%91%5F2026%2D2027%2FNgo%E1%BA%A1i%20ng%E1%BB%AF%2FH%E1%BB%8Dc%20li%E1%BB%87u%20s%E1%BB%91%5FTi%E1%BA%BFng%20Anh&share=cgr9%5Fky8Z00zTIhvmvX5Z%2DJfEgUDEbuBmZyvh%5F7vWW4c%2DuWvLw",
+                icon: `<path stroke-linecap="round" stroke-linejoin="round" d="M3 5h12M9 3v2m1.048 9.5A18.022 18.022 0 016.412 9m6.088 9h7M11 21l5-10 5 10M12.751 5C11.783 10.77 8.07 15.61 3 18.129"/>`
+            },
+            {
+                stt: 11,
+                name: "Ngữ văn",
+                label: "Học liệu số_Ngữ văn",
+                category: "khxh",
+                categoryName: "Khoa học Xã hội",
+                color: "#e11d48",
+                bgSoft: "rgba(225, 29, 72, 0.12)",
+                url: "https://thptluongsonpt-my.sharepoint.com/:f:/r/personal/admin_thptluongsonpt_onmicrosoft_com/_layouts/15/onedrive.aspx?id=%2Fpersonal%2Fadmin%5Fthptluongsonpt%5Fonmicrosoft%5Fcom%2FDocuments%2FC3SL%5FH%E1%BB%8Dc%20li%E1%BB%87u%20s%E1%BB%91%5F2026%2D2027%2FNg%E1%BB%AF%20v%C4%83n%2FH%E1%BB%8Dc%20li%E1%BB%87u%20s%E1%BB%91%5FNg%E1%BB%AF%20v%C4%83n&share=cgppHHGhkdTUSolytTitId2nEgUDRfP78PoO2GYfZ%5FfKAf9C4A",
+                icon: `<path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/>`
+            },
+            {
+                stt: 12,
+                name: "Sinh học",
+                label: "Học liệu số_Sinh học",
+                category: "khtn",
+                categoryName: "Khoa học Tự nhiên",
+                color: "#10b981",
+                bgSoft: "rgba(16, 185, 129, 0.12)",
+                url: "https://thptluongsonpt-my.sharepoint.com/:f:/r/personal/admin_thptluongsonpt_onmicrosoft_com/_layouts/15/onedrive.aspx?id=%2Fpersonal%2Fadmin%5Fthptluongsonpt%5Fonmicrosoft%5Fcom%2FDocuments%2FC3SL%5FH%E1%BB%8Dc%20li%E1%BB%87u%20s%E1%BB%91%5F2026%2D2027%2FSinh%20h%E1%BB%8Dc%2FH%E1%BB%8Dc%20li%E1%BB%87u%20s%E1%BB%91%5FSinh%20h%E1%BB%8Dc&share=cgppuBz%5FYKBoQaERf3b24MWUEgUDrI8FXzubUcXlbfVXs6GJ4Q",
+                icon: `<path stroke-linecap="round" stroke-linejoin="round" d="M12 3v18m-4-15c2 2 6 2 8 0M8 12c2 2 6 2 8 0M8 18c2-2 6-2 8 0"/>`
+            },
+            {
+                stt: 13,
+                name: "Tin học",
+                label: "Học liệu số_Tin học",
+                category: "nntin",
+                categoryName: "Ngoại ngữ & Tin học",
+                color: "#0284c7",
+                bgSoft: "rgba(2, 132, 199, 0.12)",
+                url: "https://thptluongsonpt-my.sharepoint.com/:f:/r/personal/admin_thptluongsonpt_onmicrosoft_com/_layouts/15/onedrive.aspx?id=%2Fpersonal%2Fadmin%5Fthptluongsonpt%5Fonmicrosoft%5Fcom%2FDocuments%2FC3SL%5FH%E1%BB%8Dc%20li%E1%BB%87u%20s%E1%BB%91%5F2026%2D2027%2FTin%20h%E1%BB%8Dc%2FH%E1%BB%8Dc%20li%E1%BB%87u%20s%E1%BB%91%5FTin%20h%E1%BB%8Dc&share=cgpjKQkrpXfiTLJII04I%2D3M9EgUD9mB9B6qOMG5dGYQ2CnXTYQ",
+                icon: `<path stroke-linecap="round" stroke-linejoin="round" d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/>`
+            },
+            {
+                stt: 14,
+                name: "Toán học",
+                label: "Học liệu số_Toán học",
+                category: "khtn",
+                categoryName: "Khoa học Tự nhiên",
+                color: "#3b82f6",
+                bgSoft: "rgba(59, 130, 246, 0.12)",
+                url: "https://thptluongsonpt-my.sharepoint.com/:f:/r/personal/admin_thptluongsonpt_onmicrosoft_com/_layouts/15/onedrive.aspx?id=%2Fpersonal%2Fadmin%5Fthptluongsonpt%5Fonmicrosoft%5Fcom%2FDocuments%2FC3SL%5FH%E1%BB%8Dc%20li%E1%BB%87u%20s%E1%BB%91%5F2026%2D2027%2FTo%C3%A1n%20h%E1%BB%8Dc%2FH%E1%BB%8Dc%20li%E1%BB%87u%20s%E1%BB%91%5FTo%C3%A1n%20h%E1%BB%8Dc&share=cgreCfrnCRUQTamVWVRRDuSCEgUDLVeNhS%5Fg6UACs7C6KxkNrw",
+                icon: `<path stroke-linecap="round" stroke-linejoin="round" d="M4 7h16M9 7v11m6-11v11M7 18h10"/>`
+            },
+            {
+                stt: 15,
+                name: "HĐ TN_HN",
+                label: "Học liệu số_HĐ TN_HN",
+                category: "nttc",
+                categoryName: "Nghệ thuật - Thể chất - HĐTN",
+                color: "#14b8a6",
+                bgSoft: "rgba(20, 184, 166, 0.12)",
+                url: "https://thptluongsonpt-my.sharepoint.com/:f:/r/personal/admin_thptluongsonpt_onmicrosoft_com/_layouts/15/onedrive.aspx?id=%2Fpersonal%2Fadmin%5Fthptluongsonpt%5Fonmicrosoft%5Fcom%2FDocuments%2FC3SL%5FH%E1%BB%8Dc%20li%E1%BB%87u%20s%E1%BB%91%5F2026%2D2027%2FH%C4%90%20TN%2DHN%2FH%E1%BB%8Dc%20li%E1%BB%87u%20s%E1%BB%91%5FH%C4%90%20TN%5FHN&share=cgrwuMqV25UVSbaCQ2SpiP9rEgUDL8WOVD3HbFecy4EFFED%5FQg",
+                icon: `<path stroke-linecap="round" stroke-linejoin="round" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z"/>`
+            },
+            {
+                stt: 16,
+                name: "Vật lý",
+                label: "Học liệu số_Vật lý",
+                category: "khtn",
+                categoryName: "Khoa học Tự nhiên",
+                color: "#7c3aed",
+                bgSoft: "rgba(124, 58, 237, 0.12)",
+                url: "https://thptluongsonpt-my.sharepoint.com/:f:/r/personal/admin_thptluongsonpt_onmicrosoft_com/_layouts/15/onedrive.aspx?id=%2Fpersonal%2Fadmin%5Fthptluongsonpt%5Fonmicrosoft%5Fcom%2FDocuments%2FC3SL%5FH%E1%BB%8Dc%20li%E1%BB%87u%20s%E1%BB%91%5F2026%2D2027%2FV%E1%BA%ADt%20l%C3%AD%2FH%E1%BB%8Dc%20li%E1%BB%87u%20s%E1%BB%91%5FV%E1%BA%ADt%20l%C3%BD&share=cgpS6nvNlfeVSJ5qSu13%5F%5FFCEgUDwl9ug8gdoBPqC8OMUCdJdA",
+                icon: `<circle cx="12" cy="12" r="2"/><ellipse cx="12" cy="12" rx="9" ry="3.8" transform="rotate(30 12 12)"/><ellipse cx="12" cy="12" rx="9" ry="3.8" transform="rotate(150 12 12)"/><ellipse cx="12" cy="12" rx="9" ry="3.8" transform="rotate(90 12 12)"/>`
+            }
+        ];
