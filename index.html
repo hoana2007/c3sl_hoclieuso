@@ -6,6 +6,9 @@
   <meta name="description" content="Cổng tra cứu và truy cập kho học liệu số theo môn học - C3SL_Học liệu số (2026-2027)">
   <title>C3SL_Học liệu số — Kho học liệu theo môn học</title>
   <link rel="icon" type="image/png" href="assets/logo.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&display=swap">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -36,17 +39,6 @@
           <svg class="icon-sm" id="theme-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"></svg>
           <span id="theme-label">Sáng</span>
         </button>
-
-        <button
-          type="button"
-          id="reset-stats-btn"
-          class="btn btn-secondary btn-sm btn-danger-outline"
-        >
-          <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/>
-          </svg>
-          <span>Đặt lại lượt click</span>
-        </button>
       </div>
     </div>
   </header>
@@ -63,14 +55,6 @@
             <!-- Rendered by script.js -->
           </nav>
         </div>
-
-        <div class="sidebar-card sidebar-note">
-          <h3 class="sidebar-note-title">Ghi chú thống kê</h3>
-          <p class="sidebar-note-text">
-            Số lượt click được lưu trực tiếp trên trình duyệt này bằng <code>localStorage</code>.
-            Mỗi lần mở kho lưu trữ từ danh sách, bộ đếm của môn học tương ứng sẽ tăng thêm 1.
-          </p>
-        </div>
       </aside>
 
       <main id="main-content" class="main-content">
@@ -84,16 +68,6 @@
             <span class="stat-label">Đang hiển thị</span>
             <strong class="stat-value" id="stat-visible-subjects">16</strong>
             <span class="stat-meta" id="stat-filter-label">Tất cả môn học</span>
-          </article>
-          <article class="stat-card">
-            <span class="stat-label">Tổng lượt mở kho</span>
-            <strong class="stat-value" id="stat-total-clicks">0</strong>
-            <span class="stat-meta">Tính trên trình duyệt này</span>
-          </article>
-          <article class="stat-card">
-            <span class="stat-label">Môn mở nhiều nhất</span>
-            <strong class="stat-value stat-value-truncate" id="stat-top-subject">Chưa có dữ liệu</strong>
-            <span class="stat-meta" id="stat-top-clicks">0 lượt click</span>
           </article>
         </section>
 
@@ -128,7 +102,6 @@
               <label for="sort-select" class="sort-label">Sắp xếp</label>
               <select id="sort-select" class="select">
                 <option value="stt">Mặc định (STT)</option>
-                <option value="clicks-desc">Lượt click cao nhất</option>
                 <option value="name-asc">Tên môn (A → Z)</option>
               </select>
             </div>
@@ -171,32 +144,9 @@
   <footer class="app-footer">
     <div class="footer-inner">
       <span>C3SL_Học liệu số · Trường THPT Sơn Lương · 16 kho học liệu số</span>
-      <span>Dữ liệu lượt truy cập lưu cục bộ trên trình duyệt</span>
+      <span>Năm học 2026–2027</span>
     </div>
   </footer>
-
-  <!-- Modal xác nhận đặt lại thống kê -->
-  <div id="confirm-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modal-title" aria-describedby="modal-desc" hidden>
-    <div class="modal-dialog">
-      <div class="modal-header">
-        <h2 id="modal-title" class="modal-title">Đặt lại số lượt click?</h2>
-        <button type="button" id="modal-close-btn" class="icon-btn" aria-label="Đóng hộp thoại">
-          <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/>
-          </svg>
-        </button>
-      </div>
-      <p id="modal-desc" class="modal-body">
-        Thao tác này sẽ đưa toàn bộ số lượt click của 16 kho học liệu về <strong>0</strong> trên trình duyệt hiện tại và không thể hoàn tác.
-      </p>
-      <div class="modal-actions">
-        <button type="button" id="modal-cancel-btn" class="btn btn-secondary">Hủy</button>
-        <button type="button" id="modal-confirm-btn" class="btn btn-danger">Xác nhận đặt lại</button>
-      </div>
-    </div>
-  </div>
-
-  <div id="toast-container" class="toast-container" aria-live="polite" aria-atomic="true"></div>
 
   <script src="script.js"></script>
 </body>

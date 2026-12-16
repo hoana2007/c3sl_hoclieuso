@@ -1,5 +1,4 @@
 const STORAGE_KEYS = {
-  CLICKS: "c3sl_hoclieuso_clicks_v1",
   THEME: "c3sl_hoclieuso_theme_v1"
 };
 
@@ -192,7 +191,6 @@ const monhoc = [
 
 const state = {
   items: monhoc,
-  clicks: {},
   filters: {
     category: "all",
     search: "",
@@ -202,7 +200,6 @@ const state = {
 };
 
 const elements = {};
-let lastFocusedBeforeModal = null;
 
 function cacheElements() {
   elements.categoryNav = document.getElementById("category-nav");
@@ -211,9 +208,6 @@ function cacheElements() {
   elements.statTotalSubjects = document.getElementById("stat-total-subjects");
   elements.statVisibleSubjects = document.getElementById("stat-visible-subjects");
   elements.statFilterLabel = document.getElementById("stat-filter-label");
-  elements.statTotalClicks = document.getElementById("stat-total-clicks");
-  elements.statTopSubject = document.getElementById("stat-top-subject");
-  elements.statTopClicks = document.getElementById("stat-top-clicks");
   elements.searchInput = document.getElementById("search-input");
   elements.clearSearchBtn = document.getElementById("clear-search-btn");
   elements.sortSelect = document.getElementById("sort-select");
@@ -222,15 +216,9 @@ function cacheElements() {
   elements.subjectGrid = document.getElementById("subject-grid");
   elements.emptyState = document.getElementById("empty-state");
   elements.resetFiltersBtn = document.getElementById("reset-filters-btn");
-  elements.resetStatsBtn = document.getElementById("reset-stats-btn");
   elements.themeToggleBtn = document.getElementById("theme-toggle-btn");
   elements.themeIcon = document.getElementById("theme-icon");
   elements.themeLabel = document.getElementById("theme-label");
-  elements.confirmModal = document.getElementById("confirm-modal");
-  elements.modalCloseBtn = document.getElementById("modal-close-btn");
-  elements.modalCancelBtn = document.getElementById("modal-cancel-btn");
-  elements.modalConfirmBtn = document.getElementById("modal-confirm-btn");
-  elements.toastContainer = document.getElementById("toast-container");
 }
 
 function init() {
@@ -242,41 +230,7 @@ function init() {
 }
 
 function loadData() {
-  state.clicks = loadClicksFromStorage();
   state.theme = loadThemeFromStorage();
-}
-
-function loadClicksFromStorage() {
-  const initial = {};
-  for (const item of state.items) {
-    initial[item.stt] = 0;
-  }
-
-  try {
-    const raw = localStorage.getItem(STORAGE_KEYS.CLICKS);
-    if (!raw) {
-      return initial;
-    }
-    const parsed = JSON.parse(raw);
-    if (parsed && typeof parsed === "object") {
-      for (const item of state.items) {
-        const count = Number(parsed[item.stt]);
-        initial[item.stt] = Number.isFinite(count) && count >= 0 ? Math.floor(count) : 0;
-      }
-    }
-  } catch (error) {
-    console.error("Không thể đọc dữ liệu lượt click:", error);
-  }
-  return initial;
-}
-
-function saveClicksToStorage() {
-  try {
-    localStorage.setItem(STORAGE_KEYS.CLICKS, JSON.stringify(state.clicks));
-  } catch (error) {
-    console.error("Không thể lưu lượt click:", error);
-    showToast("Không thể lưu lượt click vào trình duyệt.");
-  }
 }
 
 function loadThemeFromStorage() {
@@ -343,28 +297,11 @@ function bindEvents() {
     render();
   });
 
-  elements.subjectGrid.addEventListener("click", handleRepoLinkClick);
-  elements.subjectGrid.addEventListener("auxclick", (event) => {
-    if (event.button === 1) {
-      handleRepoLinkClick(event);
-    }
-  });
-
   elements.themeToggleBtn.addEventListener("click", () => {
     state.theme = state.theme === "dark" ? "light" : "dark";
     saveThemeToStorage(state.theme);
     applyTheme();
   });
-
-  elements.resetStatsBtn.addEventListener("click", openConfirmModal);
-  elements.modalCloseBtn.addEventListener("click", closeConfirmModal);
-  elements.modalCancelBtn.addEventListener("click", closeConfirmModal);
-  elements.confirmModal.addEventListener("click", (event) => {
-    if (event.target === elements.confirmModal) {
-      closeConfirmModal();
-    }
-  });
-  elements.modalConfirmBtn.addEventListener("click", confirmResetClicks);
 
   document.addEventListener("keydown", handleGlobalKeydown);
 }
@@ -384,77 +321,15 @@ function handleCategoryClick(event) {
   renderStatus();
 }
 
-function handleRepoLinkClick(event) {
-  const link = event.target.closest("a[data-subject-stt]");
-  if (!link) {
-    return;
-  }
-  const stt = Number(link.dataset.subjectStt);
-  const subject = state.items.find((item) => item.stt === stt);
-  if (!subject) {
-    return;
-  }
-
-  const nextCount = (state.clicks[stt] || 0) + 1;
-  state.clicks[stt] = nextCount;
-  saveClicksToStorage();
-
-  // Cập nhật trực tiếp badge của thẻ đang bấm để giữ nguyên focus trên link
-  const card = link.closest(".subject-card");
-  if (card) {
-    const counterEl = card.querySelector("[data-click-count]");
-    if (counterEl) {
-      counterEl.textContent = formatClickLabel(nextCount);
-      counterEl.closest(".click-counter")?.classList.add("has-clicks");
-    }
-  }
-
-  renderStatus();
-  if (state.filters.sort === "clicks-desc") {
-    renderMain();
-  }
-  showToast(`Đang mở "${subject.name}" (lượt #${nextCount})`);
-}
-
 function handleGlobalKeydown(event) {
-  if (event.key === "Escape" && !elements.confirmModal.hidden) {
-    closeConfirmModal();
-    return;
-  }
-
   if (
     event.key === "/" &&
     document.activeElement !== elements.searchInput &&
-    elements.confirmModal.hidden &&
     !["INPUT", "TEXTAREA", "SELECT"].includes(document.activeElement?.tagName || "")
   ) {
     event.preventDefault();
     elements.searchInput.focus();
   }
-}
-
-function openConfirmModal() {
-  lastFocusedBeforeModal = document.activeElement;
-  elements.confirmModal.hidden = false;
-  elements.modalCancelBtn.focus();
-}
-
-function closeConfirmModal() {
-  elements.confirmModal.hidden = true;
-  if (lastFocusedBeforeModal && typeof lastFocusedBeforeModal.focus === "function") {
-    lastFocusedBeforeModal.focus();
-  }
-}
-
-function confirmResetClicks() {
-  for (const item of state.items) {
-    state.clicks[item.stt] = 0;
-  }
-  saveClicksToStorage();
-  closeConfirmModal();
-  renderMain();
-  renderStatus();
-  showToast("Đã đặt lại toàn bộ số lượt click về 0.");
 }
 
 function normalizeVietnamese(text) {
@@ -482,12 +357,7 @@ function getFilteredItems() {
   });
 
   const sorted = [...filtered];
-  if (state.filters.sort === "clicks-desc") {
-    sorted.sort((a, b) => {
-      const diff = (state.clicks[b.stt] || 0) - (state.clicks[a.stt] || 0);
-      return diff !== 0 ? diff : a.stt - b.stt;
-    });
-  } else if (state.filters.sort === "name-asc") {
+  if (state.filters.sort === "name-asc") {
     sorted.sort((a, b) => a.name.localeCompare(b.name, "vi"));
   } else {
     sorted.sort((a, b) => a.stt - b.stt);
@@ -501,10 +371,6 @@ function getCategoryCount(categoryId) {
     return state.items.length;
   }
   return state.items.filter((item) => item.category === categoryId).length;
-}
-
-function formatClickLabel(count) {
-  return `${count} lượt mở`;
 }
 
 function render() {
@@ -523,7 +389,6 @@ function renderCategories() {
     const isActive = state.filters.category === category.id;
     const count = getCategoryCount(category.id);
 
-    // Desktop sidebar button
     const btn = document.createElement("button");
     btn.type = "button";
     btn.className = `category-item${isActive ? " is-active" : ""}`;
@@ -550,7 +415,6 @@ function renderCategories() {
     btn.append(left, badge);
     sidebarFrag.appendChild(btn);
 
-    // Mobile pill button
     const pill = document.createElement("button");
     pill.type = "button";
     pill.className = `mobile-pill${isActive ? " is-active" : ""}`;
@@ -599,12 +463,9 @@ function renderMain() {
 }
 
 function createSubjectCard(item) {
-  const clicks = state.clicks[item.stt] || 0;
-
   const card = document.createElement("article");
   card.className = "subject-card";
 
-  // Top row
   const top = document.createElement("div");
   top.className = "subject-card-top";
 
@@ -646,7 +507,6 @@ function createSubjectCard(item) {
 
   top.append(identity, sttBadge);
 
-  // Meta row: category + click count
   const meta = document.createElement("div");
   meta.className = "subject-meta";
 
@@ -661,26 +521,8 @@ function createSubjectCard(item) {
   catText.textContent = item.categoryName;
   categoryTag.append(dot, catText);
 
-  const counter = document.createElement("span");
-  counter.className = `click-counter${clicks > 0 ? " has-clicks" : ""}`;
-  counter.title = "Số lượt mở kho học liệu trên trình duyệt này";
+  meta.appendChild(categoryTag);
 
-  const eyeSvg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
-  eyeSvg.setAttribute("viewBox", "0 0 24 24");
-  eyeSvg.setAttribute("fill", "none");
-  eyeSvg.setAttribute("stroke", "currentColor");
-  eyeSvg.setAttribute("stroke-width", "1.9");
-  eyeSvg.setAttribute("aria-hidden", "true");
-  eyeSvg.innerHTML = `<path stroke-linecap="round" stroke-linejoin="round" d="M15 15l-2 5L9 9l11 4-5 2zm0 0l5 5M7.188 2.239l.777 2.897M5.136 7.965l-2.898-.777M13.95 4.05l-2.122 2.122m-5.657 5.656l-2.12 2.122"/>`;
-
-  const countText = document.createElement("span");
-  countText.dataset.clickCount = String(item.stt);
-  countText.textContent = formatClickLabel(clicks);
-
-  counter.append(eyeSvg, countText);
-  meta.append(categoryTag, counter);
-
-  // Footer link
   const footer = document.createElement("div");
   footer.className = "subject-footer";
 
@@ -689,7 +531,6 @@ function createSubjectCard(item) {
   link.href = item.url;
   link.target = "_blank";
   link.rel = "noopener noreferrer";
-  link.dataset.subjectStt = String(item.stt);
   link.setAttribute("aria-label", `Mở kho học liệu ${item.name} trong tab mới`);
 
   const linkText = document.createElement("span");
@@ -713,45 +554,10 @@ function createSubjectCard(item) {
 function renderStatus() {
   const visibleCount = getFilteredItems().length;
   const activeCategory = CATEGORIES.find((cat) => cat.id === state.filters.category);
-  const totalClicks = Object.values(state.clicks).reduce((sum, val) => sum + val, 0);
-
-  let topSubject = null;
-  let maxClicks = 0;
-  for (const item of state.items) {
-    const count = state.clicks[item.stt] || 0;
-    if (count > maxClicks) {
-      maxClicks = count;
-      topSubject = item;
-    }
-  }
 
   elements.statTotalSubjects.textContent = String(state.items.length);
   elements.statVisibleSubjects.textContent = String(visibleCount);
   elements.statFilterLabel.textContent = activeCategory ? activeCategory.name : "Tất cả môn học";
-  elements.statTotalClicks.textContent = String(totalClicks);
-
-  if (topSubject && maxClicks > 0) {
-    elements.statTopSubject.textContent = topSubject.name;
-    elements.statTopSubject.title = topSubject.name;
-    elements.statTopClicks.textContent = `${maxClicks} lượt click`;
-  } else {
-    elements.statTopSubject.textContent = "Chưa có dữ liệu";
-    elements.statTopSubject.removeAttribute("title");
-    elements.statTopClicks.textContent = "0 lượt click";
-  }
-
-  elements.resetStatsBtn.disabled = totalClicks === 0;
-}
-
-function showToast(message) {
-  const toast = document.createElement("div");
-  toast.className = "toast";
-  toast.textContent = message;
-  elements.toastContainer.appendChild(toast);
-
-  window.setTimeout(() => {
-    toast.remove();
-  }, 2800);
 }
 
 document.addEventListener("DOMContentLoaded", init);
